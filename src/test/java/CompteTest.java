@@ -421,18 +421,18 @@ class CompteTest {
     void testScenarioCompletAvecDecouvert() {
         // given
         Titulaire titulaire2 = new Titulaire("Martin", "Sophie", "5 avenue des Champs");
-        Compte compte2 = new Compte(1002, titulaire2, 1000.0);
+        Compte compte2 = new Compte(1002, titulaire2, 300.0);
 
         // when
         compte.crediter(500.0);
-        compte.debiter(700.0);
-        compte2.virement(300.0, compte);
+        compte.debiter(300.0);
+        compte2.virement(400.0, compte);
 
         // then
         assertTrue(compte2.estADecouvert());
         assertFalse(compte.estADecouvert());
-        assertEquals(100.0, compte.getSolde(), 0.001);
-        assertEquals(-300.0, compte2.getSolde(), 0.001);
+        assertEquals(600.0, compte.getSolde(), 0.001);
+        assertEquals(-100.0, compte2.getSolde(), 0.001);
     }
 }
 
